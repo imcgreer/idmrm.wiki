@@ -9,6 +9,6 @@ This repository tracks the image processing pipeline and analysis code for the S
 
 ### Analysis:
 
-* [Photometric Scatter](https://github.com/imcgreer/bokrm/blob/master/notebooks/BokColorTerms.ipynb) comparing various pipeline versions/runs.
+* [Photometric Scatter](https://github.com/imcgreer/bokrm/blob/master/notebooks/BokPhotAnalysis.ipynb) comparing various pipeline versions/runs.
 * [Color Terms](https://github.com/imcgreer/bokrm/blob/master/notebooks/BokColorTerms.ipynb) derived for Bok<->SDSS.
 * [[Outlier Flagging|outliers]]
