@@ -38,3 +38,17 @@ frameIndex   int32      0
 
 Then copy framestats into BokRMFrameList.fits...
 `update_framelist_withoutliers()`
+
+`write_object_badlist()` -> sdssPhotSummary.fits
+
+Notes on RM targets with bad (bold) or suspect photometry:
+
+* 641,691 near edge of bright star halo
+* **688** on bleed trail from bright star on CCD4
+* **822** within halo of bright star
+
+example SDSS stars with bad photometry:
+
+* **7161** near glow at edge of CCD4 due to overflow from bright star
+* **24190** on diff spike
+* **682** blended
