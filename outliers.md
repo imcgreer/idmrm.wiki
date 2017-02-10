@@ -11,35 +11,75 @@ Additionally, aggregate photometry of SDSS reference stars can be used to identi
 produces **agg_phot_sdssstars_all.fits**,**photsum_sdssstars_all.fits**:
 
 ```
-In [3]: psum = bokrmphot.load_agg_phot('photsum_sdssstars_all.fits')
+In [5]: psum = bokrmphot.load_agg_phot('archive/run2data/photsum_sdssstars_all.fits')
 
-In [4]: psum.info
-Out[4]: 
+In [6]: psum.info
+Out[6]: 
 <Table masked=True length=9700755>
-   name     dtype  n_bad 
----------- ------- ------
-frameIndex   int32      0
-     objId   int32      0
-       mjd float64      0
-    filter    str1      0
-       mag float32 470842
-       err float32 470842
-      flag   int32      0
-      ivar float32 470842
-      dmag float64 470842
-    chival float64 470842
-      chi2 float64 470842
-         n    bool      0
+    name      dtype  n_bad 
+------------ ------- ------
+  frameIndex   int32      0
+       objId   int32      0
+         mjd float64      0
+      filter    str1      0
+     aperMag float32 470842
+  aperMagErr float32 470842
+    aperFlux float32      0
+ aperFluxErr float32      0
+       flags   int32      0
+aperFluxIvar float32      0
+ aperMagIvar float32 470842
+        dmag float64 470842
+      chival float64 470842
+        chi2 float64 470842
+           n    bool      0
 ```
 
 `find_star_outliers()` tags objects with |`chival`| > thresh (i.e., 10 sigma), then calculates the fraction of outlying objects in each frame, as well as the total chi-squared for that frame.
 
-`find_star_outliers()` -> **framestats.fits**, **starstats.fits**
+```
+In [10]: frameStats,objStats = bokrmphot.find_star_outliers(psum)
 
-Then copy framestats into BokRMFrameList.fits...
-`update_framelist_withoutliers()`
+In [14]: frameStats.info
+Out[14]: 
+<Table masked=True length=3148>
+    name     dtype  n_bad
+----------- ------- -----
+ frameIndex   int32     0
+          n   int64     0
+    outlier   int64     0
+       chi2 float64     0
+outlierFrac float64    34
+      rchi2 float64    34
 
-`write_object_badlist()` -> sdssPhotSummary.fits
+In [15]: objStats.info
+Out[15]: 
+<Table masked=True length=48511>
+    name     dtype  n_bad
+----------- ------- -----
+      objId   int32     0
+     filter    str1     0
+          n   int64     0
+    outlier   int64     0
+       chi2 float64     0
+outlierFrac float64    68
+      rchi2 float64    90
+```
+
+Then copy the frame summary statistics into **BokRMFrameList.fits**:
+
+```
+bokrmphot.update_framelist_withoutliers(frameStats)
+```
+
+and finally produce a table of summary statistics by object:
+
+```
+In [18]: bokrmphot.write_object_badlist(objStats,frameStats,'sdssPhotSummary.fits')
+```
+
+Uniformity of the photometry across the field. For g-band it is good:
+
 
 Notes on RM targets with bad (bold) or suspect photometry:
 
