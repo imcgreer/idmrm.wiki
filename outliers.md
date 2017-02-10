@@ -80,8 +80,17 @@ In [18]: bokrmphot.write_object_badlist(objStats,frameStats,'sdssPhotSummary.fit
 
 Uniformity of the photometry across the field. For g-band it is good:
 
+![g-band reduced chi-sqrd](https://github.com/imcgreer/bokrm/wiki/img/gbandrchi2.png)
 
-Notes on RM targets with bad (bold) or suspect photometry:
+
+For i-band it is a little worse but not too bad. First version of i-band showed huge problems at the CCD level,
+this was tracked down to bad frames. Solution was to mask bad frames **before** doing object statistics.
+
+![i-band reduced chi-sqrd](https://github.com/imcgreer/bokrm/wiki/img/ibandrchi2.png)
+
+
+
+### Notes on RM targets with bad (bold) or suspect photometry:
 
 * 641,691 near edge of bright star halo
 * **688** on bleed trail from bright star on CCD4
