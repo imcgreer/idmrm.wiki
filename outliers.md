@@ -1,8 +1,8 @@
 ### Bad Frames
 
-The function `make_obs_db()` in [bokrmpipe.py](https://github.com/imcgreer/bokrm/blob/master/bokrmpipe.py) takes a complete observing log (all Bok frames observed during SDSS-RM observing blocks) and produces [sdssrm-bok.fits](https://github.com/imcgreer/bokrm/blob/master/config/sdssrm-bok.fits.gz). This final observing log contains only frames relevant to SDSS-RM and includes a `good` field. Individual bad frames are flagged in `make_obs_db()`.
+The function `make_obs_db()` in [bokrmpipe.py](https://github.com/imcgreer/idmrm/blob/master/bok/bokrmpipe.py) takes a complete observing log (all Bok frames observed during SDSS-RM observing blocks) and produces [sdssrm-bok.fits](https://github.com/imcgreer/idmrm/blob/master/bok/config/sdssrm-bok.fits.gz). This final observing log contains only frames relevant to SDSS-RM and includes a `good` field. Individual bad frames are flagged in `make_obs_db()`.
 
-Additionally, aggregate photometry of SDSS reference stars can be used to identify bad frames. The following routines are in [bokrmphot.py](https://github.com/imcgreer/bokrm/blob/master/bokrmphot.py).
+Additionally, aggregate photometry of SDSS reference stars can be used to identify bad frames. The following routines are in [bokrmphot.py](https://github.com/imcgreer/idmrm/blob/master/bok/bokrmphot.py).
 
 `aggregate_phot()` calculates mean and rms values for all stars in both filters across the full season.
 
