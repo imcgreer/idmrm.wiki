@@ -58,3 +58,15 @@ This also updates the file `data/bokrm_skysum.txt`, which provides for each nigh
 ```
 
 This [checkin](https://github.com/imcgreer/idmrm/commit/cf205fadaf6ce3b585f595e53f1f665dbbac9a35) shows the addition of the sky values measured from 2017 images.
+
+### Create a Makefile
+
+The pipeline is designed to process one season's worth of data at a time, mainly because some of the configuration parameters change from year to year. The root `Makefile` contains all the processing-related make targets, while yearly Makefiles are used to set up individual configurations. The default `UTARGS` variable in individual Makefiles constrains the observations to only data from that year.
+
+The main differences are:
+1. In 2014/5, the bias ramp feature on CCD3 was particularly strong. It is removed with the `--rampcorr` option given to the `proc1` step. In >= 2016 this option is turned off.
+2. In >= 2016, on some amps saturation results in an overflow of pixel values, wrapping around from ~65K ADU to values like ~100ADU. The `--fixsaturation` option searches for these wraparound pixels and sets them to 65K.
+3. In >= 2016 the bias residuals after overscan subtraction are quite small, so `--nobiascorr` is used to turn off 2D bias subtraction.
+4. In >= 2016 the number of science images is much smaller and it per-night sky flats are too noisy. The solution is to make a master sky flat for the entire season using `SKYFLATARGS := --masterskyflat`. This is less accurate and could be addressed by including BASS g-band images in the sky flat construction.
+
+This [checkin](https://github.com/imcgreer/idmrm/commit/66fb5843043a380765158707bfe3e8fee9a6ae1d) adds the 2017 Makefile.
