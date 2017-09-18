@@ -37,4 +37,24 @@ make obsdb XARGS=-R
 
 where the `-R` is needed to rebuild the database by scraping for new files. At this point it is good to check that the new database matches your expectation by comparing `config/sdssrm-bok.fits` and `config/sdssrm-bok.fits.gz`, where the latter is the (untouched) previous version. If everything looks good, run `gzip config/sdssrm-bok.fits` and overwrite the existing file, then do `git commit config/sdssrm-bok.fits.gz` to save the new version.
 
-See this [checkin](https://github.com/imcgreer/idmrm/commit/254226693d78b3a398e29ccb1c8285b159db2409) for the completion of the above steps.
+See this [checkin](https://github.com/imcgreer/idmrm/commit/254226693d78b3a398e29ccb1c8285b159db2409) for the completion of the above steps. Also this [update](https://github.com/imcgreer/idmrm/commit/98edaf1f57c0b244bd799b278844d93bb19a990e) shows the marking of a bad exposure and associated database update.
+
+### Update sky background database
+
+The generation of super-sky flats from the science images selects the images with the lowest sky background which are less likely to be affected by scattered light (TODO: would be better to use RMS). The file `data/bokrm_skyadu.fits` contains sky measurements in ADU taken from the raw images, after overscan subtraction to remove the mean bias level. This database is used by the sky flat selection code (`SkyFlatSelector` in `bokrmpipe.py`) and thus needs to be updated when new images are added. This can be accomplished with:
+
+```
+python bokrmgnostic.py --calcsky data/bokrm_skyadu.fits
+```
+
+This also updates the file `data/bokrm_skysum.txt`, which provides for each night the number of images in each filter, and the mean, min, and max sky values from the images, e.g.:
+
+```
+...
+20170405   i   18     4918.3     4596.0     5185.0
+20170412   g   64    17257.8    15980.8    21860.6
+20170412   i   73     8183.5     7838.8     8667.0
+...
+```
+
+This [checkin](https://github.com/imcgreer/idmrm/commit/cf205fadaf6ce3b585f595e53f1f665dbbac9a35) shows the addition of the sky values measured from 2017 images.
