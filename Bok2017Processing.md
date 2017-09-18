@@ -70,3 +70,21 @@ The main differences are:
 4. In >= 2016 the number of science images is much smaller and it per-night sky flats are too noisy. The solution is to make a master sky flat for the entire season using `SKYFLATARGS := --masterskyflat`. This is less accurate and could be addressed by including BASS g-band images in the sky flat construction.
 
 This [checkin](https://github.com/imcgreer/idmrm/commit/66fb5843043a380765158707bfe3e8fee9a6ae1d) adds the 2017 Makefile.
+
+### Process images!
+
+In theory, everything is now set up to run the pipeline, and one could just do:
+
+```
+make all_detrend
+```
+
+which is the default target in `Makefile`. In practice, you probably want to run the steps individually and check the intermediate results. The steps are:
+1. `make initproc` - do overscan subtraction of all images and generate 2D biases and dome flats.
+2. `make badpix` - copy in master bad pixel masks. Only necessary if they aren't present already.
+3. `make proc1` - apply bias and flat correction, combine into 4-ccd images with inter-amp gain corrections.
+4. `make makeillum` - generate illumination correction images for each night.
+5. `make flats` - generate sky flats and fringe masters
+6. `make proc2` - apply illumination, sky flat, and fringe corrections, and sky subtraction
+
+The `make flats` steps performs intermediate processing steps in a `tmp/` directory in the output location. After this step is completed the data in this directory can be deleted.
