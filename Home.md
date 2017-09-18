@@ -1,4 +1,4 @@
-This repository tracks the image processing pipeline and analysis code for the SDSS-RM Bok imaging.
+This repository tracks the image processing pipeline and analysis code for the SDSS-RM Bok imaging. See [[Bok2017Processing]] for a worked example.
 
 ### Organization:
 
