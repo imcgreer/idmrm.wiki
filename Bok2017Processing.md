@@ -88,3 +88,22 @@ which is the default target in `Makefile`. In practice, you probably want to run
 6. `make proc2` - apply illumination, sky flat, and fringe corrections, and sky subtraction
 
 The `make flats` steps performs intermediate processing steps in a `tmp/` directory in the output location. After this step is completed the data in this directory can be deleted.
+
+### Check the results
+
+A handy tool for looking at images is `bokfits2im.py`, which creates PNG format (or any format supported by matplotlib) images from the FITS MEF files, converting the 4-ccd images into a single focal plane image. A good visualization of the illumination correction images is, e.g.,:
+
+```
+for f in Illum2017*.fits; do bokfits2im --nbin 8 --interval fixed --imrange 0.9,1.1 --contrast 0.9 --cmap hot_r $f; done
+```
+
+Science images can be generated with `make images`, which outputs the results to the `images/` subdirectory in the output location.
+
+An important thing to check is the inter-amp and inter-ccd gain corrections, which are used to balance the focal plane to a common zeropoint (roughly, what's actually being balanced is the sky background and thus the surface brightness of the sky).
+
+The command
+```
+python bokrmgnostic.py --checkgains --outfile bok_gain_vals.pdf
+```
+
+produces a multi-page PDF with each page corresponding to a given observing night. The top four panels show the individual CCD gain corrections, while the bottom 16 panels show the amp corrections. The points are individual measurements and the lines are the trends used to smooth out the variations.
