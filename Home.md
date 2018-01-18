@@ -7,6 +7,9 @@ This repository tracks the image processing pipeline and analysis code for the S
 * [bokrmgnostic.py](https://github.com/imcgreer/idmrm/blob/master/bok/bokrmgnostic.py) - diagnostic routines
 * [bokrmfigs.py](https://github.com/imcgreer/idmrm/blob/master/bok/bokrmfigs.py) - plotting routines
 
+### Data Model:
+See description [[Data Model|here]]
+
 ### Analysis:
 
 * [Photometric Scatter](https://github.com/imcgreer/idmrm/blob/master/notebooks/BokPhotAnalysis.ipynb) comparing various pipeline versions/runs.
