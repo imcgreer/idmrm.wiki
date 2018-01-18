@@ -8,7 +8,7 @@ This repository tracks the image processing pipeline and analysis code for the S
 * [bokrmfigs.py](https://github.com/imcgreer/idmrm/blob/master/bok/bokrmfigs.py) - plotting routines
 
 ### Data Model:
-See description [[Data Model|here]]
+See description [[here|Data Model]]
 
 ### Analysis:
 
