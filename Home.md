@@ -8,7 +8,8 @@ This repository tracks the image processing pipeline and analysis code for the S
 * [bokrmfigs.py](https://github.com/imcgreer/idmrm/blob/master/bok/bokrmfigs.py) - plotting routines
 
 ### Data Model:
-See description [here](https://github.com/imcgreer/bokrm/wiki/img/SDSS-RM_Photometry_Data_Model.pdf).
+See description [here](https://github.com/imcgreer/bokrm/wiki/img/SDSS-RM_Photometry_Data_Model.pdf),
+source file is  [here](https://github.com/imcgreer/bokrm/wiki/img/SDSS-RM_Photometry_Data_Model.odt).
 
 ### Analysis:
 
